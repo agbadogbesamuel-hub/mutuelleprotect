@@ -1,0 +1,30 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Environnements virtuels Python (si tu en as)
+venv/
+env/
+.venv/
+
+# Fichiers de config locaux
+.env
+secrets.txt
+
+# Dossiers IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Fichiers temporaires
+*.tmp
+*.log
+~$*
+
+# Données sensibles (ne JAMAIS commiter de vraies données)
+data/
+*.csv
+*.json
+*.avro
