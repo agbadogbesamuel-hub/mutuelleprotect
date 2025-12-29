@@ -129,13 +129,13 @@ Pipeline de données end-to-end pour analyser le **Reste à Charge (RAC)** des p
 | `NEW_id_contrat` | NUMBER | Clé technique unique (séquence) |
 | `contract_id` | STRING | ID du contrat |
 | `nir_main_member_hash` | STRING(64) | NIR du titulaire haché en SHA-256 |
-| `offer_level` | STRING | Gamme : ESSENTIEL, CONFORT, PREMIUM |
+| `offer_level` | STRING | Gamme :MGEN REFERENCE, ACCESS, INTEGRALE |
 | `subscription_date` | DATE | Date de souscription du contrat |
 
 ### Vue GOLD.GOLD_ANALYSE_RAC_OPTIQUE
 | Colonne | Type | Description |
 |---------|------|-------------|
-| `gamme_contrat` | STRING | Niveau d'offre (ESSENTIEL/CONFORT/PREMIUM) |
+| `gamme_contrat` | STRING | Niveau d'offre |
 | `nb_prestations_optique` | NUMBER | Nombre d'actes optiques remboursés |
 | `prix_moyen_reel` | FLOAT | Prix moyen réel des prestations optiques |
 | `rac_moyen` | FLOAT | Reste à charge moyen pour le patient |
@@ -182,7 +182,7 @@ Si incohérence détectée (ex: OPT01 par DENTISTE), le code est corrigé automa
 
 ## 🔒 Sécurité & Conformité HDS
 
-### Protection des données sensibles (RGPD)
+### Protection des données sensibles
 
 ✅ **NIR haché en SHA-256** dès l'ingestion :
 - Méthode : Table staging temporaire → Hachage → Destruction staging
@@ -281,11 +281,6 @@ mutuelleprotect/
 
 ### Métriques de succès
 
-✅ **Données chargées** :
-- Bronze : ~10 000+ lignes dans RAW_SOINS
-- Silver : ~8 500+ lignes après nettoyage
-- Gold : 3 lignes (3 gammes de contrats)
-
 ✅ **Qualité** :
 - 0 NIR en clair dans la base
 - Dates futures exclues (0 lignes avec date > aujourd'hui)
@@ -293,7 +288,7 @@ mutuelleprotect/
 - Incohérences code/praticien corrigées
 
 ✅ **Vue Gold opérationnelle** :
-- Agrégations par gamme de contrat (ESSENTIEL, CONFORT, PREMIUM)
+- Agrégations par gamme de contrat 
 - Comparaison simulé vs réel
 - KPIs calculés correctement
 
