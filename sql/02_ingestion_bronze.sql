@@ -27,11 +27,16 @@ CREATE OR REPLACE FILE FORMAT FF_CSV_LEGACY
   ERROR_ON_COLUMN_COUNT_MISMATCH = FALSE
   COMMENT = 'Format CSV mainframe - encodage latin1';
 
--- Format NDJSON pour logs app mobile
+-- Format NDJSON pour logs app mobile (chargement en TEXT brut)
 CREATE OR REPLACE FILE FORMAT FF_JSON_NDJSON
-  TYPE = 'JSON'
-  STRIP_OUTER_ARRAY = FALSE
-  COMMENT = 'Format NDJSON - une ligne JSON par enregistrement';
+  TYPE = 'CSV'              -- CSV pour lire ligne par ligne !
+  FIELD_DELIMITER = 'NONE'  -- Pas de délimiteur
+  RECORD_DELIMITER = '\n'   -- Une ligne = un enregistrement
+  SKIP_HEADER = 0
+  FIELD_OPTIONALLY_ENCLOSED_BY = 'NONE'
+  TRIM_SPACE = FALSE
+  ERROR_ON_COLUMN_COUNT_MISMATCH = FALSE
+  COMMENT = 'NDJSON chargé en texte brut ligne par ligne';
 
 -- Format AVRO pour référentiel contrats
 CREATE OR REPLACE FILE FORMAT FF_AVRO
@@ -109,16 +114,15 @@ SELECT
   SHA2(nir_adherent, 256),          -- HACHAGE ICI avec SHA-256
   date_acte,
   code_acte,
-  TRY_TO_NUMBER(montant_depense),
-  TRY_TO_NUMBER(base_remb_securite_sociale),
-  TRY_TO_NUMBER(montant_vers_ro),
-  TRY_TO_NUMBER(montant_vers_rc),
+  montant_depense,
+  base_remb_securite_sociale,
+  montant_vers_ro,
+  montant_vers_rc,
   type_praticien
 FROM RAW_SOINS_STAGING;
 
 -- ÉTAPE 4 : DÉTRUIRE la table staging pour sécurité
 DROP TABLE RAW_SOINS_STAGING;
-
 
 ---------------------------------------------------------------
 -- 4. INGESTION JSON – LOGS

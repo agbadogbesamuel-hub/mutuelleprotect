@@ -16,7 +16,7 @@ SELECT
   c.offer_level AS gamme_contrat,
 
   -- -- SOINS RÉELS
-  COUNT(DISTINCT s.prestation_NEW_id) AS nb_prestations_optique,
+  COUNT(DISTINCT s.soin_id) AS nb_prestations_optique,
   ROUND(AVG(s.montant_depense), 2) AS prix_moyen_reel,
   ROUND(AVG(s.reste_a_charge), 2) AS rac_moyen,
 
@@ -40,7 +40,8 @@ LEFT JOIN SILVER.SILVER_SIMULATIONS sim
   AND sim.category = 'OPTICAL'
 
 WHERE
-  s.code_acte = 'OPT01'   -- uniquement soins optiques
+  s.code_acte = 'OPT01'  -- uniquement soins optiques
+  and  s.is_suspicious = FALSE
 
 GROUP BY
   c.offer_level
