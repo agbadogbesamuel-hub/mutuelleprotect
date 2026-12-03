@@ -59,7 +59,7 @@ DESC STORAGE INTEGRATION s3_mutuelle_int;
 ---------------------------------------------------------------
 ALTER STORAGE INTEGRATION s3_mutuelle_int
 SET STORAGE_AWS_ROLE_ARN =
-'arn:aws:iam::525610232789:role/snowflake-mutuelle-role';
+'arn:aws:iam::<AWS_ACCOUNT_ID>:role/snowflake-mutuelle-role';
 
 ---------------------------------------------------------------
 -- 7. CRÉATION DU STAGE EXTERNE S3
