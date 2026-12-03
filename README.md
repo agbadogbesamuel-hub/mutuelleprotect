@@ -7,7 +7,7 @@ Pipeline de données pour analyser le **Reste à Charge (RAC)** des patients en 
 - 📱 **Simulations digitales** : Logs de l'application mobile (JSON NDJSON)
 - 📋 **Référentiel contrats** : Master data adhérents et bénéficiaires (AVRO)
 
-**Entreprise fictive** : MutuelleProtect (similaire MGEN/Harmonie Mutuelle)
+**Entreprise fictive** : MutuelleProtect (mutuelle santé française fictive)
 
 **Objectif métier** : Comparer le Reste à Charge réel des patients avec les simulations effectuées dans l'app mobile, segmenté par gamme de contrat.
 
@@ -70,7 +70,7 @@ Pipeline de données pour analyser le **Reste à Charge (RAC)** des patients en 
 │                                                              │
 │  ✨ SILVER_CONTRATS    • ID: contrat_sk (séquence)         │
 │                         • NIR main member haché (SHA-256)  │
-│                         • Gammes: MGEN REFERENCE/ACCESS/INTEGRALE│
+│                         • Gammes: REFERENCE / ACCESS / INTEGRALE │
 │                                                              │
 │  ✨ SILVER_BENEFICIAIRES • ID: beneficiary_id (séquence)   │
 │                          • Table de dimension (FLATTEN)    │
@@ -145,7 +145,7 @@ Pipeline de données pour analyser le **Reste à Charge (RAC)** des patients en 
 | `contrat_sk` | NUMBER | Clé technique unique (séquence) |
 | `contract_id` | STRING | ID du contrat (clé de jointure) |
 | `nir_main_member_hash` | STRING(64) | NIR titulaire haché SHA-256 |
-| `offer_level` | STRING | Gamme : MGEN REFERENCE, ACCESS, INTEGRALE |
+| `offer_level` | STRING | Gamme : REFERENCE, ACCESS, INTEGRALE |
 | `subscription_date` | DATE | Date de souscription ≤ aujourd'hui |
 | `_processed_at` | TIMESTAMP | Date de transformation |
 
@@ -164,7 +164,7 @@ Pipeline de données pour analyser le **Reste à Charge (RAC)** des patients en 
 ### GOLD.GOLD_ANALYSE_RAC_OPTIQUE (Vue)
 | Colonne | Type | Description |
 |---------|------|-------------|
-| `gamme_contrat` | STRING | Niveau d'offre (MGEN REFERENCE/ACCESS/INTEGRALE) |
+| `gamme_contrat` | STRING | Niveau d'offre (REFERENCE / ACCESS / INTEGRALE) |
 | `nb_prestations_optique` | NUMBER | Nombre d'actes OPT01 remboursés |
 | `prix_moyen_reel` | FLOAT | Prix moyen réel des prestations optiques (€) |
 | `rac_moyen` | FLOAT | Reste à charge moyen pour le patient (€) |
